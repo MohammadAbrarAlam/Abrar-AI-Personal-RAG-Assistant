@@ -1,0 +1,36 @@
+
+# ------------------------------
+# 1. Backend and API
+# ------------------------------
+flask
+flask-cors
+python-dotenv
+werkzeug
+
+# ------------------------------
+# 2. AI and LLM
+# ------------------------------
+crewai[google-genai]
+google-genai
+pydantic>=2.11.9,<2.13
+
+# ------------------------------
+# 3. RAG and Vector Database
+# ------------------------------
+chromadb
+langchain-text-splitters
+tiktoken
+
+# ------------------------------
+# 4. Data Processing
+# ------------------------------
+numpy
+pandas
+pyyaml
+loguru
+
+# ------------------------------
+# 5. Testing and API Requests
+# ------------------------------
+pytest
+requests

@@ -1,0 +1,292 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Abrar AI | Personal Portfolio Assistant</title>
+
+    <meta
+        name="description"
+        content="Explore Mohammad Abrar Alam's education, skills, projects and professional journey through Abrar AI."
+    >
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="/">
+                <span class="brand-icon">A</span>
+                Abrar AI
+            </a>
+
+            <div class="d-flex align-items-center gap-3">
+                <span class="status-indicator"></span>
+                <span class="text-light small">AI Assistant</span>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- Main Section -->
+    <main class="container main-container">
+
+        <section class="hero-section text-center">
+
+            <div class="hero-badge">
+                <i class="fa-solid fa-sparkles"></i>
+                Personal AI Portfolio
+            </div>
+
+            <h1>
+                Hello, I'm <span>Mohammad Abrar Alam</span>
+            </h1>
+
+            <h2>Welcome to my AI-powered portfolio</h2>
+
+            <p class="hero-description">
+                Explore my education, technical skills, projects,
+                achievements and professional journey.
+                Ask my AI assistant anything about me.
+            </p>
+
+            <div class="profile-links">
+
+                <a
+                    href="https://github.com/MohammadAbrarAlam"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                >
+                    <i class="fa-brands fa-github"></i>
+                </a>
+
+                <a
+                    href="https://www.linkedin.com/in/abraralam2004"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                >
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+
+                <a
+                    href="https://portfolio-k2kf.onrender.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Portfolio"
+                >
+                    <i class="fa-solid fa-globe"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Chat Interface -->
+        <section class="chat-container">
+
+            <div class="chat-header">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="ai-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <div>
+                        <h5 class="mb-0">Abrar AI Assistant</h5>
+
+                        <small>
+                            <span class="status-indicator"></span>
+                            Ready to answer your questions
+                        </small>
+                    </div>
+
+                </div>
+
+                <span class="powered-badge">
+                    Powered by RAG
+                </span>
+
+            </div>
+
+
+            <!-- Chat Messages -->
+            <div
+                class="chat-messages"
+                id="chatMessages"
+                aria-live="polite"
+                aria-label="Chat conversation"
+            >
+
+                <div class="message assistant-message">
+
+                    <div class="message-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <div class="message-content">
+
+                        <div class="message-bubble">
+                            Hello! 👋 I'm Abrar AI, your personal
+                            portfolio assistant.
+
+                            <br><br>
+
+                            I can help you explore Mohammad Abrar Alam's:
+
+                            <ul>
+                                <li>Educational background</li>
+                                <li>Technical skills</li>
+                                <li>Projects and achievements</li>
+                                <li>Internship and experience</li>
+                                <li>Career interests and goals</li>
+                            </ul>
+
+                            What would you like to know?
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Suggested Questions -->
+            <div class="suggested-section">
+
+                <p class="suggested-title">
+                    Try asking:
+                </p>
+
+                <div class="suggested-questions">
+
+                    <button
+                        class="suggestion-btn"
+                        data-question="Tell me about Abrar's education."
+                    >
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        Education
+                    </button>
+
+                    <button
+                        class="suggestion-btn"
+                        data-question="What technical skills does Abrar have?"
+                    >
+                        <i class="fa-solid fa-code"></i>
+                        Technical Skills
+                    </button>
+
+                    <button
+                        class="suggestion-btn"
+                        data-question="Tell me about Abrar's projects."
+                    >
+                        <i class="fa-solid fa-folder-open"></i>
+                        Projects
+                    </button>
+
+                    <button
+                        class="suggestion-btn"
+                        data-question="What are Abrar's achievements?"
+                    >
+                        <i class="fa-solid fa-trophy"></i>
+                        Achievements
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Chat Input -->
+            <form id="chatForm" class="chat-input-area">
+
+                <label for="userInput" class="visually-hidden">
+                    Enter your question
+                </label>
+
+                <input
+                    type="text"
+                    id="userInput"
+                    class="chat-input"
+                    placeholder="Ask me anything about Abrar..."
+                    maxlength="1000"
+                    autocomplete="off"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="sendButton"
+                    class="send-button"
+                    aria-label="Send message"
+                >
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </form>
+
+            <p class="chat-footer">
+                <i class="fa-solid fa-shield-halved"></i>
+                Answers are grounded in the available personal knowledge base.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer text-center">
+
+        <p>
+            © 2026 Mohammad Abrar Alam.
+            Built with <span>♥</span> using AI, RAG and Python.
+        </p>
+
+        <small>
+            Abrar AI – Personal RAG Assistant
+        </small>
+
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+    <!-- Custom JavaScript -->
+    <script
+        src="{{ url_for('static', filename='js/chat.js') }}"
+    ></script>
+
+</body>
+</html>

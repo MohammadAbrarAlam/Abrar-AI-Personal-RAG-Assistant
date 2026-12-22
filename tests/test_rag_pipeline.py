@@ -1,0 +1,103 @@
+from unittest.mock import MagicMock
+
+import pytest
+
+from src.rag.rag_pipeline import RAGPipeline
+
+
+@pytest.fixture
+def pipeline():
+    """
+    Create a RAG pipeline without making real API calls.
+    """
+
+    rag = RAGPipeline.__new__(RAGPipeline)
+
+    rag.client = MagicMock()
+    rag.embedding_manager = MagicMock()
+    rag.vector_store = MagicMock()
+    rag.generation_model = "gemini-2.5-flash"
+
+    return rag
+
+
+def test_empty_question(pipeline):
+    """
+    An empty question should return a validation message.
+    """
+
+    result = pipeline.ask("")
+
+    assert result == "Please enter a question."
+
+
+def test_whitespace_question(pipeline):
+    """
+    A whitespace-only question should be rejected.
+    """
+
+    result = pipeline.ask("   ")
+
+    assert result == "Please enter a question."
+
+
+def test_no_relevant_results(pipeline):
+    """
+    Return a helpful response when no knowledge is retrieved.
+    """
+
+    pipeline.embedding_manager.generate_embedding.return_value = [0.1, 0.2]
+    pipeline.vector_store.search.return_value = []
+
+    result = pipeline.ask("Tell me about Abrar")
+
+    assert "couldn't find relevant information" in result.lower()
+
+    pipeline.client.models.generate_content.assert_not_called()
+
+
+def test_answer_generated_from_context(pipeline):
+    """
+    Verify that the LLM receives retrieved personal knowledge.
+    """
+
+    pipeline.embedding_manager.generate_embedding.return_value = [0.1, 0.2]
+
+    pipeline.vector_store.search.return_value = [
+        {
+            "content": "Abrar completed B.Tech in Computer Science.",
+            "metadata": {"source": "education.md"},
+        }
+    ]
+
+    mock_response = MagicMock()
+    mock_response.text = "Abrar completed his B.Tech in Computer Science."
+
+    pipeline.client.models.generate_content.return_value = mock_response
+
+    result = pipeline.ask("What is Abrar's education?")
+
+    assert "Computer Science" in result
+
+    pipeline.client.models.generate_content.assert_called_once()
+
+
+def test_empty_model_response(pipeline):
+    """
+    Handle an empty response from Gemini.
+    """
+
+    pipeline.embedding_manager.generate_embedding.return_value = [0.1, 0.2]
+
+    pipeline.vector_store.search.return_value = [
+        {"content": "Abrar knows Python and SQL.", "metadata": {"source": "skills.md"}}
+    ]
+
+    mock_response = MagicMock()
+    mock_response.text = None
+
+    pipeline.client.models.generate_content.return_value = mock_response
+
+    result = pipeline.ask("What skills does Abrar have?")
+
+    assert result == "I couldn't generate an answer. Please try again."
