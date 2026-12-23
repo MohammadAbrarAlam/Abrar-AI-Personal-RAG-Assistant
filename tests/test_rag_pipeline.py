@@ -82,6 +82,34 @@ def test_answer_generated_from_context(pipeline):
     pipeline.client.models.generate_content.assert_called_once()
 
 
+def test_query_reuses_retrieved_results(pipeline):
+    pipeline.embedding_manager.generate_embedding.return_value = [0.1, 0.2]
+    pipeline.vector_store.search.return_value = [
+        {
+            "content": "Abrar knows Python and SQL.",
+            "metadata": {"source": "skills.md"},
+        }
+    ]
+
+    mock_response = MagicMock()
+    mock_response.text = "Abrar knows Python and SQL."
+    pipeline.client.models.generate_content.return_value = mock_response
+
+    result = pipeline.query("What skills does Abrar know?")
+
+    assert result == {
+        "answer": "Abrar knows Python and SQL.",
+        "sources": ["skills.md"],
+    }
+    pipeline.embedding_manager.generate_embedding.assert_called_once_with(
+        "What skills does Abrar know?"
+    )
+    pipeline.vector_store.search.assert_called_once_with(
+        query_embedding=[0.1, 0.2], top_k=5
+    )
+    pipeline.client.models.generate_content.assert_called_once()
+
+
 def test_empty_model_response(pipeline):
     """
     Handle an empty response from Gemini.

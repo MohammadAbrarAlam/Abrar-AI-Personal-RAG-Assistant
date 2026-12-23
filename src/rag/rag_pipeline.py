@@ -1,4 +1,5 @@
 import os
+from typing import Any
 
 from dotenv import load_dotenv
 from google import genai
@@ -85,6 +86,12 @@ class RAGPipeline:
 
         results = self.vector_store.search(query_embedding=query_embedding, top_k=top_k)
 
+        return self._generate_answer(question, results)
+
+    def _generate_answer(
+        self, question: str, results: list[dict[str, Any]]
+    ) -> str:
+        """Generate an answer from already-retrieved knowledge chunks."""
         if not results:
             return (
                 "I couldn't find relevant information in Abrar's "
@@ -133,6 +140,7 @@ ANSWER:
         if not question or not question.strip():
             return {"answer": "Please enter a question.", "sources": []}
 
+        print("Searching personal knowledge...")
         query_embedding = self.embedding_manager.generate_embedding(question.strip())
         results = self.vector_store.search(
             query_embedding=query_embedding,
@@ -143,7 +151,7 @@ ANSWER:
             for result in results
         ]
         return {
-            "answer": self.ask(question, top_k=top_k),
+            "answer": self._generate_answer(question, results),
             "sources": list(dict.fromkeys(sources)),
         }
 
