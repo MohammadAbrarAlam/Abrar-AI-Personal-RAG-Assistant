@@ -226,6 +226,11 @@ Open your browser:
 http://127.0.0.1:5000
 ```
 
+For Render, use `gunicorn app:app` as the start command. Gunicorn loads
+`gunicorn.conf.py` from the repository root, where the worker timeout is set to
+120 seconds so Gemini-backed chat requests are not terminated at the default
+30-second limit.
+
 ## 🧪 Example Questions
 
 Visitors will be able to ask questions such as:
