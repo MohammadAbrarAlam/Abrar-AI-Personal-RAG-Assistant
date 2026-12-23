@@ -228,8 +228,9 @@ http://127.0.0.1:5000
 
 For Render, use `gunicorn app:app` as the start command. Gunicorn loads
 `gunicorn.conf.py` from the repository root, where the worker timeout is set to
-120 seconds so Gemini-backed chat requests are not terminated at the default
-30-second limit.
+120 seconds. Gemini generation requests time out after 90 seconds with retries
+disabled, leaving Flask time to return a JSON error instead of Gunicorn killing
+the worker and closing the response.
 
 ## 🧪 Example Questions
 

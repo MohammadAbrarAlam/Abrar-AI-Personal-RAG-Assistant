@@ -3,6 +3,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
 
 from src.database.vector_store import VectorStore
 from src.rag.document_loader import load_documents
@@ -25,7 +26,13 @@ class RAGPipeline:
                 "Gemini API key not found. Configure GEMINI_API_KEY in .env."
             )
 
-        self.client = genai.Client(api_key=api_key)
+        self.client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(
+                timeout=90_000,
+                retry_options=types.HttpRetryOptions(attempts=1),
+            ),
+        )
         self.generation_model = os.getenv(
             "GEMINI_CHAT_MODEL",
             "gemini-2.5-flash",

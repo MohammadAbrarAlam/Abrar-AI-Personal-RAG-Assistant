@@ -1,4 +1,4 @@
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 
@@ -19,6 +19,20 @@ def pipeline():
     rag.generation_model = "gemini-2.5-flash"
 
     return rag
+
+
+def test_generation_client_has_bounded_request_timeout():
+    with (
+        patch.dict("os.environ", {"GEMINI_API_KEY": "test-key"}),
+        patch("src.rag.rag_pipeline.genai.Client") as mock_client,
+        patch("src.rag.rag_pipeline.EmbeddingManager"),
+        patch("src.rag.rag_pipeline.VectorStore"),
+    ):
+        RAGPipeline()
+
+    http_options = mock_client.call_args.kwargs["http_options"]
+    assert http_options.timeout == 90_000
+    assert http_options.retry_options.attempts == 1
 
 
 def test_empty_question(pipeline):
