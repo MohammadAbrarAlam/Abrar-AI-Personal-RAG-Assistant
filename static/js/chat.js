@@ -187,12 +187,29 @@ document.addEventListener("DOMContentLoaded", () => {
                 })
             });
 
-            const data = await response.json();
+            const responseBody = await response.text();
+            let data;
+
+            try {
+                data = responseBody.trim() ? JSON.parse(responseBody) : null;
+            } catch {
+                throw new Error(
+                    `The server returned an invalid response (HTTP ${response.status}). Please try again.`
+                );
+            }
 
             loadingMessage.remove();
 
             if (!response.ok) {
-                throw new Error(data.error || "Something went wrong.");
+                throw new Error(
+                    data?.message || data?.error || `Request failed (HTTP ${response.status}).`
+                );
+            }
+
+            if (!data || typeof data !== "object" || Array.isArray(data)) {
+                throw new Error(
+                    `The server returned an empty or invalid response (HTTP ${response.status}). Please try again.`
+                );
             }
 
             addMessage(
